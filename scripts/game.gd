@@ -207,7 +207,7 @@ func _unit_at(col: int, row: int) -> int:
 	return -1
 
 func _make_unit(kind: int, pos: Vector2, enemy: bool) -> Dictionary:
-	var hp := [85, 58, 52, 110, 125][kind] + round_no * 4
+	var hp: int = [85, 58, 52, 110, 125][kind] + round_no * 4
 	return {"kind":kind, "pos":pos, "home":pos, "hp":hp, "max_hp":hp, "damage":[18,14,24,12,32][kind], "range": kind == 1 or kind == 2, "cooldown":rng.randf_range(0.2,1.0), "color":COLORS[kind], "cost":COSTS[kind], "seed":rng.randf()}
 
 func _roll_shop() -> void:
