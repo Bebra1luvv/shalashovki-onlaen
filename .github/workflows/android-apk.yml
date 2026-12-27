@@ -33,14 +33,12 @@ jobs:
           cp -r /tmp/godot-templates/templates/* ~/.local/share/godot/export_templates/4.3.stable/
       - name: Import project
         run: godot/Godot_v4.3-stable_linux.x86_64 --headless --editor --path . --quit
-      - name: Install Android build template
-        run: godot/Godot_v4.3-stable_linux.x86_64 --headless --editor --path . --install-android-build-template
       - name: Export APK
         env:
           ANDROID_HOME: ${{ env.ANDROID_HOME }}
           ANDROID_SDK_ROOT: ${{ env.ANDROID_HOME }}
         run: |
-          godot/Godot_v4.3-stable_linux.x86_64 --headless --path . --export-debug "Android" app.apk
+          timeout 10m godot/Godot_v4.3-stable_linux.x86_64 --headless --path . --export-debug "Android" app.apk
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
